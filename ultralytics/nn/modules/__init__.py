@@ -60,6 +60,7 @@ from .block import (
     SCDown,
     TorchVision,
 )
+from .cag_c3k2 import CAGC3K2
 from .conv import (
     CBAM,
     ChannelAttention,
@@ -89,6 +90,7 @@ from .head import (
     YOLOESegment,
     v10Detect,
 )
+from .rcf import RCF
 from .transformer import (
     AIFI,
     MLP,
@@ -101,18 +103,15 @@ from .transformer import (
     TransformerEncoderLayer,
     TransformerLayer,
 )
-from .cag_c3k2 import CAGC3K2
-from .rcf import RCF
 
 __all__ = (
     "AIFI",
-    "CAGC3K2",
-    "RCF",
     "C1",
     "C2",
     "C2PSA",
     "C3",
     "C3TR",
+    "CAGC3K2",
     "CBAM",
     "CIB",
     "DFL",
@@ -120,6 +119,7 @@ __all__ = (
     "MLP",
     "OBB",
     "PSA",
+    "RCF",
     "SPP",
     "SPPELAN",
     "SPPF",

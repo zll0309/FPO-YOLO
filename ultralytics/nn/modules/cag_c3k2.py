@@ -2,8 +2,8 @@
 """CAG-C3K2: frequency-guided adaptive receptive-field C3k2 block."""
 
 import torch
-import torch.nn as nn
 import torch.nn.functional as F
+from torch import nn
 
 from .block import C3k2
 from .conv import Conv
@@ -36,9 +36,8 @@ class _CAGBranch(nn.Module):
 class CAGC3K2(nn.Module):
     """C3k2 with pixel-wise frequency-guided receptive-field selection.
 
-    Sobel magnitude, Laplacian magnitude, and local variance generate the
-    three-scale gate. The adaptive path is a zero-initialized residual, so
-    CAGC3K2 starts exactly as the native C3k2 block.
+    Sobel magnitude, Laplacian magnitude, and local variance generate the three-scale gate. The adaptive path is a
+    zero-initialized residual, so CAGC3K2 starts exactly as the native C3k2 block.
     """
 
     def __init__(
