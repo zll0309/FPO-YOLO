@@ -2,7 +2,7 @@
 """Residual cross-scale fusion for YOLO feature pyramids."""
 
 import torch
-import torch.nn as nn
+from torch import nn
 
 from .conv import Conv
 
@@ -12,9 +12,8 @@ __all__ = ("RCF",)
 class RCF(nn.Module):
     """Add a bounded local cross-scale residual to an unchanged Concat.
 
-    Both input branches are always preserved at unit strength. The learned
-    residual models local agreement and disagreement after channel alignment;
-    its zero-initialized output makes the initial module exactly Concat.
+    Both input branches are always preserved at unit strength. The learned residual models local agreement and
+    disagreement after channel alignment; its zero-initialized output makes the initial module exactly Concat.
     """
 
     def __init__(self, c1, c2, reduction=8, max_gain=0.15):
@@ -48,9 +47,7 @@ class RCF(nn.Module):
         if first.shape[-2:] != second.shape[-2:]:
             raise ValueError(f"RCF requires aligned features, got {first.shape[-2:]} and {second.shape[-2:]}")
         if first.shape[1] != self.c1 or second.shape[1] != self.c2:
-            raise ValueError(
-                f"RCF expected channels ({self.c1}, {self.c2}), got ({first.shape[1]}, {second.shape[1]})"
-            )
+            raise ValueError(f"RCF expected channels ({self.c1}, {self.c2}), got ({first.shape[1]}, {second.shape[1]})")
 
         base = torch.cat((first, second), dim=1)
         a = self.local1(self.proj1(first))
